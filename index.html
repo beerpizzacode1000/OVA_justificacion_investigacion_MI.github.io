@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OVA: Justificación de la Investigación</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #667eea;
+            overflow-x: auto;
+        }
+        
+        .tab-btn {
+            flex: 1;
+            padding: 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            color: #555;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        
+        .tab-btn:hover {
+            background: #e9ecef;
+        }
+        
+        .tab-btn.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .card p, .card li {
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .ejemplo-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #ff6b6b;
+        }
+        
+        .ejemplo-box h4 {
+            color: #c92a2a;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .pregunta-box {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .pregunta-box:hover {
+            transform: translateX(10px);
+        }
+        
+        .pregunta-box h5 {
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .respuesta {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid rgba(0,0,0,0.1);
+        }
+        
+        .respuesta.show {
+            display: block;
+            animation: slideDown 0.3s;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 500px; }
+        }
+        
+        .dimension-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .dimension-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 4px solid #667eea;
+            transition: transform 0.3s;
+        }
+        
+        .dimension-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .dimension-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .caso-practico {
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        
+        .caso-practico h3 {
+            color: #2d5016;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: transform 0.3s;
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .checklist {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .checklist-item {
+            padding: 15px;
+            margin: 10px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        ul {
+            margin-left: 20px;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .tab-btn {
+                font-size: 0.9em;
+                padding: 15px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 La Justificación de la Investigación</h1>
+            <p>Aprende a fundamentar tu proyecto de manera convincente</p>
+        </div>
+        
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab(0)">¿Qué es?</button>
+            <button class="tab-btn" onclick="showTab(1)">Dimensiones</button>
+            <button class="tab-btn" onclick="showTab(2)">Preguntas Clave</button>
+            <button class="tab-btn" onclick="showTab(3)">Ejemplo Práctico</button>
+            <button class="tab-btn" onclick="showTab(4)">Ejercicio</button>
+        </div>
+        
+        <div class="content">
+            <!-- Tab 1: ¿Qué es? -->
+            <div class="tab-content active">
+                <h2>📚 ¿Qué es la Justificación de una Investigación?</h2>
+                
+                <div class="card">
+                    <h3>Definición</h3>
+                    <p>La justificación es la sección donde <span class="highlight">argumentas por qué tu investigación es necesaria, importante y vale la pena realizarse</span>. Es tu oportunidad para convencer a lectores, evaluadores o financiadores de que tu proyecto merece atención y recursos.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Propósito Principal</h3>
+                    <p>Responder a la pregunta fundamental: <strong>¿Por qué es importante realizar esta investigación?</strong></p>
+                    <ul>
+                        <li>Demostrar la relevancia del problema</li>
+                        <li>Evidenciar el vacío de conocimiento existente</li>
+                        <li>Mostrar los beneficios potenciales</li>
+                        <li>Convencer sobre la viabilidad del estudio</li>
+                    </ul>
+                </div>
+                
+                <div class="ejemplo-box">
+                    <h4>🔍 Ejemplo Introductorio</h4>
+                    <p><strong>Tema:</strong> "Impacto de la gamificación en el aprendizaje de matemáticas"</p>
+                    <p><strong>Justificación básica:</strong> "Esta investigación es importante porque los estudiantes presentan dificultades en matemáticas y las metodologías tradicionales no están generando los resultados esperados. La gamificación podría ofrecer una alternativa innovadora que aumente la motivación y el rendimiento académico."</p>
+                </div>
+                
+                <div class="card">
+                    <h3>¿Qué NO es una justificación?</h3>
+                    <ul>
+                        <li>❌ Una simple declaración de interés personal</li>
+                        <li>❌ Una descripción del tema sin argumentos</li>
+                        <li>❌ Una lista de objetivos sin fundamentación</li>
+                        <li>❌ Opiniones sin respaldo teórico o empírico</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Tab 2: Dimensiones -->
+            <div class="tab-content">
+                <h2>🎯 Las Cuatro Dimensiones de la Justificación</h2>
+                
+                <p style="margin-bottom: 30px;">Una justificación completa debe abordar cuatro dimensiones fundamentales:</p>
+                
+                <div class="dimension-grid">
+                    <div class="dimension-card">
+                        <h4>1. Conveniencia</h4>
+                        <p><strong>¿Para qué sirve?</strong></p>
+                        <p>Explica la utilidad práctica de tu investigación y cómo contribuye a resolver un problema específico.</p>
+                    </div>
+                    
+                    <div class="dimension-card">
+                        <h4>2. Relevancia Social</h4>
+                        <p><strong>¿Quiénes se benefician?</strong></p>
+                        <p>Identifica los grupos, comunidades o sectores que se verán favorecidos con los resultados.</p>
+                    </div>
+                    
+                    <div class="dimension-card">
+                        <h4>3. Implicaciones Prácticas</h4>
+                        <p><strong>¿Qué se puede hacer?</strong></p>
+                        <p>Describe las aplicaciones concretas y cómo los hallazgos pueden implementarse.</p>
+                    </div>
+                    
+                    <div class="dimension-card">
+                        <h4>4. Valor Teórico</h4>
+                        <p><strong>¿Qué conocimiento aporta?</strong></p>
+                        <p>Explica cómo tu estudio llena un vacío teórico o amplía el conocimiento existente.</p>
+                    </div>
+                </div>
+                
+                <div class="ejemplo-box">
+                    <h4>💡 Ejemplo Aplicado: Estudio sobre Teletrabajo</h4>
+                    
+                    <p><strong>Conveniencia:</strong> "Este estudio sirve para comprender los factores que influyen en la productividad del teletrabajo, información crucial en el contexto post-pandemia donde muchas organizaciones adoptan modelos híbridos."</p>
+                    
+                    <p><strong>Relevancia Social:</strong> "Los beneficiarios directos son los trabajadores remotos que podrán mejorar su calidad de vida laboral, y las empresas que optimizarán sus políticas de trabajo flexible. Indirectamente, beneficia a las familias al mejorar el equilibrio vida-trabajo."</p>
+                    
+                    <p><strong>Implicaciones Prácticas:</strong> "Los resultados permitirán diseñar guías para implementar teletrabajo efectivo, crear programas de capacitación para gestores remotos y desarrollar políticas organizacionales basadas en evidencia."</p>
+                    
+                    <p><strong>Valor Teórico:</strong> "La investigación aportará un modelo integrador que relaciona factores tecnológicos, psicológicos y organizacionales del teletrabajo, área donde existe literatura fragmentada y pocos estudios en contexto latinoamericano."</p>
+                </div>
+            </div>
+            
+            <!-- Tab 3: Preguntas Clave -->
+            <div class="tab-content">
+                <h2>❓ Preguntas Desarrolladoras para Operacionalizar la Justificación</h2>
+                
+                <p style="margin-bottom: 30px;">Estas preguntas te ayudarán a construir cada dimensión de manera sistemática. <strong>Haz clic en cada pregunta para ver la guía de respuesta:</strong></p>
+                
+                <div class="card">
+                    <h3>Dimensión 1: Conveniencia</h3>
+                    
+                    <div class="pregunta-box" onclick="toggleRespuesta(this)">
+                        <h5>🔹 ¿Qué problema o necesidad específica aborda tu investigación?</h5>
+                        <div class="respuesta">
+                            <p><strong>Cómo responder:</strong> Describe el problema de forma clara y concisa. Usa datos, estadísticas o situaciones concretas.</p>
+                            <p><strong>Ejemplo:</strong> "El 65% de los estudiantes de secundaria en nuestra región reprueban matemáticas según el último informe ministerial (2024). Esta situación limita sus oportunidades de acceso a educación superior y carreras STEM."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pregunta-box" onclick="toggleRespuesta(this)">
+                        <h5>🔹 ¿Por qué es urgente o importante estudiar esto ahora?</h5>
+                        <div class="respuesta">
+                            <p><strong>Cómo responder:</strong> Contextualiza temporalmente. ¿Hay cambios recientes, nuevas políticas, o situaciones emergentes?</p>
+                            <p><strong>Ejemplo:</strong> "Con la implementación del nuevo currículo nacional en 2024, se requiere evidencia sobre qué estrategias pedagógicas funcionan mejor con las competencias matemáticas actualizadas."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pregunta-box" onclick="toggleRespuesta(this)">
+                        <h5>🔹 ¿Qué pasaría si no se investiga este tema?</h5>
+                        <div class="respuesta">
+                            <p><strong>Cómo responder:</strong> Plantea las consecuencias de no actuar. Esto enfatiza la urgencia.</p>
+                            <p><strong>Ejemplo:</strong> "Sin intervenciones basadas en evidencia, la brecha educativa continuará ampliándose, afectando la competitividad del país en áreas tecnológicas y perpetuando desigualdades sociales."</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Dimensión 2: Relevancia Social</h3>
+                    
+                    <div class="pregunta-box" onclick="toggleRespuesta(this)">
+                        <h5>🔹 ¿Quiénes son los beneficiarios directos de esta investigación?</h5>
+                        <div class="respuesta">
+                            <p><strong>Cómo responder:</strong> Sé específico. Identifica grupos concretos (docentes, estudiantes, comunidades, pacientes, etc.).</p>
+                            <p><strong>Ejemplo:</strong> "Beneficiarios directos: 1) Docentes de matemáticas que tendrán estrategias didácticas validadas, 2) Estudiantes de 13-17 años con dificultades en matemáticas, 3) Instituciones educativas que implementarán programas efectivos."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pregunta-box" onclick="toggleRespuesta(this)">
+                        <h5>🔹 ¿Qué beneficiarios indirectos habrá?</h5>
+                        <div class="respuesta">
+                            <p><strong>Cómo responder:</strong> Piensa en círculos concéntricos de impacto.</p>
+                            <p><strong>Ejemplo:</strong> "Beneficiarios indirectos: familias que verán mejores resultados académicos en sus hijos, universidades que recibirán estudiantes mejor preparados, sector empresarial que contará con talento más competente en áreas STEM."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pregunta-box" onclick="toggleRespuesta(this)">
+                        <h5>🔹 ¿Cómo contribuye esta investigación al bienestar social o comunitario?</h5>
+                        <div class="respuesta">
+                            <p><strong>Cómo responder:</strong> Conecta con valores sociales amplios: equidad, desarrollo, salud, educación.</p>
+                            <p><strong>Ejemplo:</strong> "Esta investigación contribuye a la equidad educativa al ofrecer herramientas accesibles que pueden reducir brechas de aprendizaje, especialmente en contextos de bajos recursos donde la gamificación digital puede implementarse con dispositivos básicos."</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Dimensión 3: Implicaciones Prácticas</h3>
+                    
+                    <div class="pregunta-box" onclick="toggleRespuesta(this)">
+                        <h5>🔹 ¿Qué acciones concretas se pueden derivar de los resultados?</h5>
+                        <div class="respuesta">
+                            <p><strong>Cómo responder:</strong> Lista aplicaciones prácticas específicas.</p>
+                            <p><strong>Ejemplo:</strong> "Los resultados permitirán: 1) Diseñar un programa de capacitación docente en gamificación, 2) Crear una guía de implementación para instituciones educativas, 3) Desarrollar una aplicación educativa basada en los hallazgos."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pregunta-box" onclick="toggleRespuesta(this)">
+                        <h5>🔹 ¿Qué decisiones pueden tomarse con base en tu investigación?</h5>
+                        <div class="respuesta">
+                            <p><strong>Cómo responder:</strong> Piensa en decisores: administradores, legisladores, profesionales.</p>
+                            <p><strong>Ejemplo:</strong> "Los directores de escuelas podrán decidir qué estrategias de gamificación implementar según su contexto; el Ministerio de Educación tendrá evidencia para incluir la gamificación en políticas pedagógicas nacionales."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pregunta-box" onclick="toggleRespuesta(this)">
+                        <h5>🔹 ¿Cómo se pueden transferir o escalar los resultados?</h5>
+                        <div class="respuesta">
+                            <p><strong>Cómo responder:</strong> Explica la replicabilidad y alcance potencial.</p>
+                            <p><strong>Ejemplo:</strong> "El modelo de gamificación propuesto es adaptable a diferentes contextos educativos y puede escalarse desde una escuela piloto hasta su implementación regional. La metodología puede transferirse también a otras asignaturas."</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Dimensión 4: Valor Teórico</h3>
+                    
+                    <div class="pregunta-box" onclick="toggleRespuesta(this)">
+                        <h5>🔹 ¿Qué vacío en el conocimiento llena tu investigación?</h5>
+                        <div class="respuesta">
+                            <p><strong>Cómo responder:</strong> Identifica qué no se ha estudiado suficientemente en la literatura.</p>
+                            <p><strong>Ejemplo:</strong> "Aunque existe literatura sobre gamificación en educación, hay escasos estudios que analicen su efectividad específicamente en matemáticas de secundaria en contextos latinoamericanos, donde las condiciones tecnológicas y culturales difieren."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pregunta-box" onclick="toggleRespuesta(this)">
+                        <h5>🔹 ¿Qué conceptos, modelos o teorías se ampliarán o cuestionarán?</h5>
+                        <div class="respuesta">
+                            <p><strong>Cómo responder:</strong> Menciona marcos teóricos específicos que tu estudio abordará.</p>
+                            <p><strong>Ejemplo:</strong> "Esta investigación ampliará la teoría del aprendizaje significativo de Ausubel al incorporar elementos de gamificación, y cuestionará si los principios del diseño de juegos (modelo MDA) son igualmente efectivos en entornos educativos formales."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pregunta-box" onclick="toggleRespuesta(this)">
+                        <h5>🔹 ¿Cómo contribuye tu investigación al campo disciplinar?</h5>
+                        <div class="respuesta">
+                            <p><strong>Cómo responder:</strong> Posiciona tu aporte en el contexto académico más amplio.</p>
+                            <p><strong>Ejemplo:</strong> "En el campo de la pedagogía digital, este estudio aportará evidencia empírica sobre qué elementos específicos de gamificación (puntos, niveles, narrativas) tienen mayor impacto en el aprendizaje matemático, contribuyendo al debate sobre el diseño instruccional basado en juegos."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pregunta-box" onclick="toggleRespuesta(this)">
+                        <h5>🔹 ¿Qué nuevas líneas de investigación se pueden abrir?</h5>
+                        <div class="respuesta">
+                            <p><strong>Cómo responder:</strong> Proyecta el futuro de la investigación en tu área.</p>
+                            <p><strong>Ejemplo:</strong> "Los hallazgos pueden dar origen a líneas de investigación sobre: gamificación adaptativa según estilos de aprendizaje, efectos a largo plazo de la gamificación en competencias matemáticas superiores, y desarrollo de herramientas de gamificación culturalmente relevantes."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab 4: Ejemplo Práctico -->
+            <div class="tab-content">
+                <h2>📝 Caso Práctico Completo</h2>
+                
+                <div class="caso-practico">
+                    <h3>Tema de Investigación</h3>
+                    <p><strong>"Factores que influyen en la adopción de energías renovables en pequeñas empresas de la región Caribe colombiana"</strong></p>
+                </div>
+                
+                <div class="card">
+                    <h3>Justificación Completa Desarrollada</h3>
+                    
+                    <h4 style="color: #667eea; margin-top: 20px;">🎯 Conveniencia</h4>
+                    <p>Esta investigación es conveniente porque aborda un problema crítico: la baja tasa de adopción de energías renovables en pequeñas empresas de la región Caribe (solo 8% según datos de FENOGE 2023), a pesar de que la región cuenta con uno de los mayores potenciales de energía solar del país (promedio de 5.5 kWh/m²/día). Este desfase representa costos operativos elevados para las empresas, dependencia de fuentes no renovables y pérdida de oportunidades de competitividad. Es urgente estudiar esto ahora porque:</p>
+                    <ul>
+                        <li>La Ley 2099 de 2021 ofrece beneficios tributarios que vencen en 2026</li>
+                        <li>Los costos de energía convencional han aumentado 40% en los últimos dos años</li>
+                        <li>El Plan Nacional de Desarrollo 2023-2026 prioriza la transición energética</li>
+                    </ul>
+                    <p>Sin esta investigación, las políticas de incentivos seguirán diseñándose sin comprender las barreras reales que enfrentan las pymes, resultando en recursos públicos subutilizados y oportunidades perdidas de desarrollo sostenible.</p>
+                    
+                    <h4 style="color: #667eea; margin-top: 30px;">👥 Relevancia Social</h4>
+                    <p><strong>Beneficiarios directos:</strong></p>
+                    <ul>
+                        <li><strong>Pequeños empresarios:</strong> Aproximadamente 45,000 pymes en la región Caribe podrán tomar decisiones informadas sobre inversión en energías renovables</li>
+                        <li><strong>Formuladores de política:</strong> Entidades como el Ministerio de Minas y Energía y las Cámaras de Comercio contarán con evidencia para diseñar programas de incentivos efectivos</li>
+                        <li><strong>Consultores energéticos:</strong> Dispondrán de información sobre los verdaderos obstáculos que deben abordar en sus asesorías</li>
+                    </ul>
+                    
+                    <p><strong>Beneficiarios indirectos:</strong></p>
+                    <ul>
+                        <li>Comunidades locales que se beneficiarán de menor contaminación y mayor desarrollo económico sostenible</li>
+                        <li>Empleados de pymes que trabajarán en ambientes más sostenibles y potencialmente más estables económicamente</li>
+                        <li>Proveedores de tecnologías renovables que comprenderán mejor su mercado objetivo</li>
+                    </ul>
+                    
+                    <p>Esta investigación contribuye al bienestar social al promover desarrollo económico sostenible, reducción de emisiones de carbono regional, y democratización del acceso a tecnologías limpias, especialmente relevante en una región con altos índices de pobreza energética rural.</p>
+                    
+                    <h4 style="color: #667eea; margin-top: 30px;">🔧 Implicaciones Prácticas</h4>
+                    <p><strong>Acciones derivadas de los resultados:</strong></p>
+                    <ul>
+                        <li>Diseño de un programa piloto de acompañamiento técnico-financiero específico para pymes</li>
+                        <li>Creación de una guía práctica de transición energética adaptada a la realidad de pequeñas empresas caribeñas</li>
+                        <li>Desarrollo de una herramienta de diagnóstico para evaluar la viabilidad de adopción de renovables por empresa</li>
+                        <li>Propuestas de reforma a los mecanismos de incentivos existentes</li>
+                    </ul>
+                    
+                    <p><strong>Decisiones habilitadas:</strong></p>
+                    <ul>
+                        <li>Entidades bancarias podrán diseñar líneas de crédito verde más adecuadas a las necesidades identificadas</li>
+                        <li>Gremios empresariales podrán priorizar talleres de capacitación en aspectos críticos</li>
+                        <li>Gobiernos locales podrán focalizar recursos de promoción energética</li>
+                    </ul>
+                    
+                    <p><strong>Escalabilidad:</strong> El modelo analítico y las recomendaciones pueden adaptarse a otras regiones del país con características similares (costera, alta radiación solar, predominio de pymes), y servir de base para estudios comparativos en contexto latinoamericano.</p>
+                    
+                    <h4 style="color: #667eea; margin-top: 30px;">📚 Valor Teórico</h4>
+                    <p><strong>Vacío de conocimiento:</strong> Aunque existe literatura internacional sobre adopción de energías renovables en empresas, hay escasez de estudios que:</p>
+                    <ul>
+                        <li>Analicen específicamente el contexto de pymes en países en desarrollo</li>
+                        <li>Integren factores culturales, institucionales y económicos del Caribe colombiano</li>
+                        <li>Consideren las particularidades de infraestructura energética de zonas no interconectadas</li>
+                    </ul>
+                    
+                    <p><strong>Ampliación teórica:</strong> Esta investigación integrará y ampliará:</p>
+                    <ul>
+                        <li>La Teoría de Difusión de Innovaciones de Rogers, contextualizándola en barreras institucionales latinoamericanas</li>
+                        <li>El Modelo de Aceptación Tecnológica (TAM), incorporando variables de percepción de riesgo financiero específicas de pymes</li>
+                        <li>Teorías de comportamiento organizacional en contextos de recursos limitados</li>
+                    </ul>
+                    
+                    <p><strong>Contribución disciplinar:</strong> En el campo de la transición energética y gestión empresarial sostenible, este estudio aportará un marco conceptual integrador que explique la adopción tecnológica verde en economías emergentes, considerando dimensiones técnicas, económicas, sociales e institucionales simultáneamente.</p>
+                    
+                    <p><strong>Nuevas líneas de investigación:</strong> Los resultados pueden inspirar estudios sobre: modelos de financiamiento colaborativo para transición energética en pymes, impacto de la adopción de renovables en competitividad empresarial regional, diseño de políticas públicas diferenciadas por tamaño empresarial, y análisis de redes de influencia en decisiones de inversión verde.</p>
+                </div>
+                
+                <div class="card" style="background: #e7f3ff; border-left-color: #0066cc;">
+                    <h3 style="color: #0066cc;">💡 Análisis del Ejemplo</h3>
+                    <p>Observa cómo esta justificación:</p>
+                    <ul>
+                        <li>✅ Utiliza datos concretos y fuentes específicas</li>
+                        <li>✅ Identifica beneficiarios con precisión</li>
+                        <li>✅ Propone acciones tangibles y realizables</li>
+                        <li>✅ Se conecta con teorías y marcos conceptuales establecidos</li>
+                        <li>✅ Contextualiza temporal y geográficamente el problema</li>
+                        <li>✅ Muestra proyección y escalabilidad</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Tab 5: Ejercicio -->
+            <div class="tab-content">
+                <h2>🎮 Ejercicio Interactivo</h2>
+                
+                <div class="card">
+                    <h3>Desarrolla tu propia justificación</h3>
+                    <p>Usa la siguiente plantilla para estructurar la justificación de tu investigación. Ve marcando cada elemento conforme lo completes.</p>
+                </div>
+                
+                <div class="checklist">
+                    <h3 style="margin-bottom: 20px;">📋 Lista de Verificación</h3>
+                    
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check1">
+                        <label for="check1"><strong>¿Identificaste y describiste el problema con datos concretos?</strong></label>
+                    </div>
+                    
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check2">
+                        <label for="check2"><strong>¿Explicaste por qué es urgente estudiar esto ahora?</strong></label>
+                    </div>
+                    
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check3">
+                        <label for="check3"><strong>¿Mencionaste qué pasaría si NO se investiga?</strong></label>
+                    </div>
+                    
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check4">
+                        <label for="check4"><strong>¿Identificaste beneficiarios directos específicos?</strong></label>
+                    </div>
+                    
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check5">
+                        <label for="check5"><strong>¿Identificaste beneficiarios indirectos?</strong></label>
+                    </div>
+                    
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check6">
+                        <label for="check6"><strong>¿Conectaste con valores sociales amplios (equidad, desarrollo, etc.)?</strong></label>
+                    </div>
+                    
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check7">
+                        <label for="check7"><strong>¿Listaste al menos 3 acciones concretas derivadas de los resultados?</strong></label>
+                    </div>
+                    
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check8">
+                        <label for="check8"><strong>¿Indicaste qué decisiones pueden tomarse con tu investigación?</strong></label>
+                    </div>
+                    
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check9">
+                        <label for="check9"><strong>¿Explicaste cómo se pueden escalar los resultados?</strong></label>
+                    </div>
+                    
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check10">
+                        <label for="check10"><strong>¿Identificaste el vacío en el conocimiento que llena tu investigación?</strong></label>
+                    </div>
+                    
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check11">
+                        <label for="check11"><strong>¿Mencionaste teorías o modelos que se ampliarán/cuestionarán?</strong></label>
+                    </div>
+                    
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check12">
+                        <label for="check12"><strong>¿Posicionaste tu aporte en el campo disciplinar?</strong></label>
+                    </div>
+                    
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check13">
+                        <label for="check13"><strong>¿Proyectaste nuevas líneas de investigación posibles?</strong></label>
+                    </div>
+                </div>
+                
+                <div class="caso-practico" style="margin-top: 30px;">
+                    <h3>🎯 Reto Final</h3>
+                    <p>Selecciona uno de estos temas y desarrolla una justificación completa usando las preguntas desarrolladoras:</p>
+                    <ul>
+                        <li><strong>Opción A:</strong> Burnout en profesionales de la salud post-pandemia</li>
+                        <li><strong>Opción B:</strong> Deserción escolar en zonas rurales</li>
+                        <li><strong>Opción C:</strong> Impacto del comercio electrónico en tiendas de barrio</li>
+                    </ul>
+                    <p style="margin-top: 20px;"><em>Recuerda incluir las cuatro dimensiones: Conveniencia, Relevancia Social, Implicaciones Prácticas y Valor Teórico.</em></p>
+                </div>
+                
+                <div class="card" style="background: #fff4e6; border-left-color: #f59e0b; margin-top: 30px;">
+                    <h3 style="color: #f59e0b;">⚡ Consejos Finales</h3>
+                    <ul>
+                        <li><strong>Sé específico:</strong> Evita generalidades. Usa datos, cifras, contextos concretos.</li>
+                        <li><strong>Muestra, no digas:</strong> En lugar de "es muy importante", explica POR QUÉ es importante.</li>
+                        <li><strong>Equilibra las dimensiones:</strong> No te enfoques solo en una dimensión, desarrolla las cuatro.</li>
+                        <li><strong>Usa fuentes:</strong> Respalda tus afirmaciones con literatura, estadísticas, reportes oficiales.</li>
+                        <li><strong>Piensa en tu audiencia:</strong> ¿Evaluadores académicos? ¿Financiadores? Adapta el énfasis.</li>
+                        <li><strong>Revisa la coherencia:</strong> Tu justificación debe alinearse con tus objetivos y metodología.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showTab(index) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-btn');
+            
+            tabs.forEach((tab, i) => {
+                if (i === index) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+            
+            buttons.forEach((btn, i) => {
+                if (i === index) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+        
+        function toggleRespuesta(element) {
+            const respuesta = element.querySelector('.respuesta');
+            respuesta.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
